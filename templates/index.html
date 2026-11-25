@@ -28,19 +28,25 @@
         <table>
     <thead>
         <tr>
-            <td>name</td>
-            <td>age</td>
+            <th>Matrícula</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Quilómetros</th>
         </tr>
     </thead>
     <tbody>
+        {% for i in veiculos %}
         <tr>
-            <td>Roberta</td>
-            <td>39</td>
+            <td>{{i.matricula}}</td>
+            <td>{{i.marca}}</td>
+            <td>{{i.modelo}}</td>
+            <td>{{i.quilometros}}</td>
         </tr>
+        {% else %}
         <tr>
-            <td>Oliver</td>
-            <td>25</td>
+            <td colspan="4">Nenhum veículo registado na Base de Dados.</td>
         </tr>
+        {% endfor %}
     </tbody>
 </table>
 
