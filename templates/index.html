@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,58 @@
         <input type="text" id="matricula" name="matricula" required>  <!-- name para o HTML entregar os dados para o Flask-->
         <br>
         <label for="marca">Marca:</label>
-        <input type="text" id="marca" name="marca" required>
+        <select id="marca" name="marca" required>
+            <optgroup label="Marcas Alemãs">
+                <option value="Audi">Audi</option>
+                <option value="BMW">BMW</option>
+                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                <option value="Opel">Opel</option>
+                <option value="Smart">Smart</option>
+                <option value="Volkswagen">Volkswagen</option>
+            </optgroup>
+            <optgroup label="Marcas Britânicas">
+                <option value="MINI">MINI</option>
+            </optgroup>
+            <optgroup label="Marcas Chinesas">
+                <option value="BYD">BYD</option>
+                <option value="Dongfeng">Dongfeng</option>
+                <option value="Farizon">Farizon</option>
+                <option value="Geely">Geely</option>
+                <option value="VOYAH">VOYAH</option>
+                <option value="XPENG">XPENG</option>
+                <option value="Zeekr">Zeekr</option>
+            </optgroup>
+            <optgroup label="Marcas Checas">
+                <option value="Skoda">Skoda</option>
+            </optgroup>
+            <optgroup label="Marcas Coreanas">
+                <option value="Hyundai">Hyundai</option>
+            </optgroup>
+            <optgroup label="Marcas Espanholas">
+                <option value="CUPRA">CUPRA</option>
+                <option value="SEAT">SEAT</option>
+            </optgroup>
+            <optgroup label="Marcas Francesas">
+                <option value="Alpine">Alpine</option>
+                <option value="Peugeot">Peugeot</option>
+                <option value="Renault">Renault</option>
+            </optgroup>
+            <optgroup label="Marcas Japonesas">
+                <option value="Toyota">Toyota</option>
+                <option value="Honda">Honda</option>
+                <option value="Lexus">Lexus</option>
+                <option value="Nissan">Nissan</option>
+            </optgroup>
+            <optgroup label="Marcas Romenas">
+                <option value="Dacia">Dacia</option>
+            </optgroup>
+            <optgroup label="Marcas Suecas">
+                <option value="Volvo">Volvo</option>
+            </optgroup>
+            <optgroup label="Motos">
+                <option value="BMW Motorrad">BMW Motorrad</option>
+            </optgroup>
+        </select>
         <br>
         <label for="modelo">Modelo:</label>
         <input type="text" id="modelo" name="modelo" required>
