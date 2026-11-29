@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Login - Gestão de Frotas</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Registe-se se ainda não tiver uma conta</h1>
+    <h1>Faça login se já tiver uma conta</h1>
+    <form method="POST" action="{{ url_for('login') }}">
+        <label>Email do utilizador</label>
+        <input type="email" name="email" required>
+        <br>
+        <label>Palavra-passe</label>
+        <input type="password" name="password" required>
+        <button>Submeter</button>
+    </form>
+    <a href="{{ url_for('registar') }}" class="btn">Registar</a>
+</body>

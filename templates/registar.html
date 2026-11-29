@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Registo - Gestão de Frotas</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Registe-se se ainda não tem uma conta</h1>
+    <form>
+        <label>Nome do Utilizador:</label>
+        <input type="text" name="username" required>
+        <br>
+        <label>Email do Utilizador:</label>
+        <input type="email" name="email" required>
+        <br>
+        <label>Palavra-passe:</label>
+        <input type="password" name="password" required>
+        <br>
+        <label>Confirmar Palavra-passe:</label>
+        <input type="password" name="confirm_password" required>
+        <br>
+        <button>Submeter</button>
+    </form>
+    <a href="{{ url_for('login') }}" class="btn">Voltar para a Página de Login</a>
+</body>
