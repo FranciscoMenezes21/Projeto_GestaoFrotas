@@ -9,13 +9,16 @@
 <body>
     <h1>Registe-se se ainda não tiver uma conta</h1>
     <h1>Faça login se já tiver uma conta</h1>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
     <form method="POST" action="{{ url_for('login') }}">
         <label>Email do utilizador</label>
         <input type="email" name="email" required>
         <br>
         <label>Palavra-passe</label>
         <input type="password" name="password" required>
-        <button>Submeter</button>
+        <button type="submit">Submeter</button>
     </form>
     <a href="{{ url_for('registar') }}" class="btn">Registar</a>
 </body>

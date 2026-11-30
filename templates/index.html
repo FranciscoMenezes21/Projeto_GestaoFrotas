@@ -7,7 +7,7 @@
      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Bem-vindo ao Sistema de Gestão de Frotas</h1>
+    <h1>Bem-vindo {{ session.get("utilizador") }} ao Sistema de Gestão de Frotas</h1>
     <form method="POST">
         <label for="matricula">Matrícula:</label>
         <input type="text" id="matricula" name="matricula" required>  <!-- name para o HTML entregar os dados para o Flask-->

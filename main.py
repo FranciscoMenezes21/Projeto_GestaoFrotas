@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
+app.secret_key = "chave"  # Necessário para usar session
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///frota.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False 
 db = SQLAlchemy(app)
@@ -13,6 +14,12 @@ class Veiculo(db.Model):
     modelo = db.Column(db.String(50), nullable=False)
     quilometros = db.Column(db.Integer, default=0)
 
+class Utilizador(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nome = db.Column(db.String(50), nullable=False)
+    email = db.Column(db.String(50), unique=True, nullable=False)
+    password = db.Column(db.String(50), nullable=False)
+
 @app.route("/", methods=["GET"])
 def index():
     return redirect(url_for("login"))
@@ -22,7 +29,14 @@ def login():
     if request.method == "POST":
         email = request.form["email"]
         password = request.form["password"]
-        return redirect(url_for("frota"))
+        utilizador = Utilizador.query.filter_by(email=email).first()
+        if utilizador is None:
+            return render_template("login.html", error="Email não encontrado.")
+        if utilizador.password == password:
+            session["utilizador"] = utilizador.nome
+            return redirect(url_for("frota"))
+        else:
+            return render_template("login.html", error="Password incorreta.")
     return render_template("login.html")
 
 @app.route("/registar", methods=["GET", "POST"])
@@ -31,8 +45,15 @@ def registar():
         nome = request.form["nome"]
         email = request.form["email"]
         password = request.form["password"]
-        return redirect(url_for("login"))
-    return render_template("registar.html")
+        session["utilizador"] = nome
+
+        utilizador = Utilizador(nome=nome, email=email, password=password)
+        db.session.add(utilizador)
+        db.session.commit()
+        print(f"Utilizador {nome} registado com sucesso!")
+
+    utilizadores = Utilizador.query.all()
+    return render_template("registar.html", utilizadores=utilizadores)
 
 @app.route("/frota", methods=["GET", "POST"])
 def frota():
@@ -47,7 +68,7 @@ def frota():
         db.session.commit()
         print(f"Veículo {matricula} adicionado com sucesso!")
 
-    veiculos = Veiculo.query.all()
+    veiculos = Veiculo.query.all() # Devolve todos os veículos da base de dados
 
     return render_template("index.html", veiculos=veiculos)
 

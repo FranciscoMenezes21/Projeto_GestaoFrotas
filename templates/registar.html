@@ -8,9 +8,12 @@
 </head>
 <body>
     <h1>Registe-se se ainda não tem uma conta</h1>
-    <form>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="{{ url_for('registar') }}">
         <label>Nome do Utilizador:</label>
-        <input type="text" name="username" required>
+        <input type="text" name="nome" required>
         <br>
         <label>Email do Utilizador:</label>
         <input type="email" name="email" required>
@@ -21,7 +24,7 @@
         <label>Confirmar Palavra-passe:</label>
         <input type="password" name="confirm_password" required>
         <br>
-        <button>Submeter</button>
+        <button type="submit">Submeter</button>
     </form>
     <a href="{{ url_for('login') }}" class="btn">Voltar para a Página de Login</a>
 </body>
