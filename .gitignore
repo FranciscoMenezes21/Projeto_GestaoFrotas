@@ -1,0 +1,14 @@
+# Ficheiros temporários gerados automaticamente pelo Python
+__pycache__/
+*.py[cod]
+
+# Base de dados local SQLite e pasta instance do Flask
+instance/
+*.db
+
+# Ambiente virtual do Python (dependências instaladas localmente)
+venv/
+.venv/
+
+# Ficheiro de variáveis do ambiente (chaves de APIs)
+.env
